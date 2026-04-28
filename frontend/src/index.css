@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy-950: #030820;
+    --navy-900: #060e3d;
+    --navy-800: #0e1c5e;
+    --gold-500: #c9872a;
+    --gold-400: #e8a84a;
+    --gold-300: #eec47a;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #f8f7f4;
+    color: #1a1a2e;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  ::selection {
+    background: rgba(201, 135, 42, 0.25);
+    color: #060e3d;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(201, 135, 42, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 135, 42, 0.6);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold px-5 py-2.5 rounded-xl 
+           transition-all duration-200 active:scale-95 shadow-sm hover:shadow-gold-500/25 hover:shadow-md;
+  }
+  
+  .btn-secondary {
+    @apply bg-navy-900 hover:bg-navy-800 text-white font-medium px-5 py-2.5 rounded-xl 
+           transition-all duration-200 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border border-navy-900/20 hover:border-gold-500 text-navy-800 hover:text-gold-500 
+           font-medium px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-navy-900/10 hover:shadow-md 
+           hover:border-gold-300/30 transition-all duration-200;
+  }
+
+  .card-navy {
+    @apply bg-navy-900 rounded-2xl border border-navy-800 text-white;
+  }
+
+  .input-field {
+    @apply w-full bg-white border border-navy-900/15 rounded-xl px-4 py-3 text-navy-900 
+           placeholder-navy-900/30 focus:outline-none focus:border-gold-500 focus:ring-2 
+           focus:ring-gold-500/15 transition-all duration-200 font-body;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-500/10 text-gold-600 border border-gold-500/20;
+  }
+
+  .badge-navy {
+    @apply badge bg-navy-900/8 text-navy-700;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+
+  .badge-red {
+    @apply badge bg-red-50 text-red-700 border border-red-200;
+  }
+
+  .online-dot {
+    @apply w-2.5 h-2.5 bg-emerald-400 rounded-full shadow-sm;
+    animation: pulse 2s infinite;
+  }
+
+  .section-title {
+    @apply font-display text-2xl md:text-3xl font-bold text-navy-900;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-navy-700/70 hover:text-navy-900 transition-colors px-3 py-2 
+           rounded-lg hover:bg-navy-900/5;
+  }
+
+  .avatar {
+    @apply rounded-full object-cover bg-navy-100 border-2 border-white shadow-sm;
+  }
+
+  .star-filled { @apply text-gold-500; }
+  .star-empty { @apply text-navy-900/15; }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .mobile-bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t border-navy-900/10 
+           flex items-center justify-around py-2 px-2 z-40 md:hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-dark {
+    background: rgba(6, 14, 61, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #c9872a 0%, #e8a84a 50%, #c9872a 100%);
+  }
+
+  .navy-gradient {
+    background: linear-gradient(135deg, #030820 0%, #060e3d 50%, #0e1c5e 100%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #c9872a, #e8a84a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animations */
+.animate-fade-up {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-stagger > * {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0.05s; opacity: 0; }
+.animate-stagger > *:nth-child(2) { animation-delay: 0.1s; opacity: 0; }
+.animate-stagger > *:nth-child(3) { animation-delay: 0.15s; opacity: 0; }
+.animate-stagger > *:nth-child(4) { animation-delay: 0.2s; opacity: 0; }
+.animate-stagger > *:nth-child(5) { animation-delay: 0.25s; opacity: 0; }
+.animate-stagger > *:nth-child(6) { animation-delay: 0.3s; opacity: 0; }
+
+/* Chat bubbles */
+.chat-bubble-self {
+  @apply bg-navy-900 text-white rounded-2xl rounded-br-sm px-4 py-2.5 max-w-xs ml-auto;
+}
+.chat-bubble-other {
+  @apply bg-white border border-navy-900/10 text-navy-900 rounded-2xl rounded-bl-sm px-4 py-2.5 max-w-xs;
+}
+.chat-bubble-ai {
+  @apply bg-gradient-to-br from-gold-500/10 to-gold-300/10 border border-gold-300/30 
+         text-navy-900 rounded-2xl rounded-bl-sm px-4 py-2.5 max-w-sm;
+}
+
+/* Mobile nav active state */
+.mobile-nav-active svg { @apply text-gold-500; }
+.mobile-nav-active span { @apply text-gold-500 font-semibold; }
+
+/* Loading shimmer */
+.shimmer {
+  background: linear-gradient(90deg, #f0ede8 25%, #e8e4de 50%, #f0ede8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Star rating */
+.star-rating {
+  display: inline-flex;
+  gap: 2px;
+}
